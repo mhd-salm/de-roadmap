@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Engineer Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Fonts load without blocking the first paint (the page works with system fonts if they are slow or offline). -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Critical CSS: black from the first paint, and no unstyled header while the app script loads. -->
+  <style>html,body{color:#e5e7eb;background:#000;margin:0;font-family:Inter,system-ui,sans-serif}#app:not(.ready)>:not(#boot){visibility:hidden}#boot{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:24px;display:flex;position:fixed;inset:0}#app.ready>#boot{display:none}#boot b{font-size:18px}#boot small{color:#94a3b8;max-width:520px;line-height:1.5}</style>
+  <script type="module" crossorigin src="/assets/index-B22-flRA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CzsU2cgq.css">
+</head>
+<body>
+  <div id="app">
+    <div id="boot"><b>◆ Loading the roadmap…</b><small id="boot-msg">The first load fetches all lessons, so it can take a few seconds.</small></div>
+    <header id="topbar">
+      <button id="btn-menu" class="hamburger" title="Show the whole data engineering roadmap" aria-label="Open roadmap menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="#/"><span class="logo">◆</span> <span id="page-title">Data Engineer Roadmap</span> <span class="sub" id="page-sub"></span></a>
+      <nav id="quick-tabs">
+        <a href="#/" data-page="home">🗺 Home</a>
+        <a href="#/sql" data-page="sql">🐘 SQL</a>
+        <a href="#/python" data-page="python">🐍 Python</a>
+      </nav>
+      <div class="progress-wrap" title="Topics completed on this page">
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <span id="progress-text">0 / 0</span>
+      </div>
+      <div class="tools">
+        <input id="search" placeholder="Search this page…  ( / )" autocomplete="off" />
+        <button id="btn-fit" title="Fit roadmap to screen">⤢ Fit</button>
+        <button id="btn-zoom-out" title="Zoom out">−</button>
+        <button id="btn-zoom-in" title="Zoom in">+</button>
+        <button id="btn-reset-layout" title="Put boxes back in default positions">↺ Layout</button>
+        <button id="btn-toggle-lab" title="Show / hide the side panel">Panel</button>
+      </div>
+    </header>
+    <div id="scrim"></div>
+    <aside id="sidebar" aria-hidden="true"></aside>
+    <main id="pages"></main>
+  </div>
+  <script>
+    // If the app does not start, say why instead of leaving a blank page.
+    (function () {
+      var msg = document.getElementById('boot-msg');
+      function fail(text) {
+        var app = document.getElementById('app');
+        if (!msg || app.classList.contains('ready')) return;
+        msg.innerHTML = text;
+        msg.style.color = '#fca5a5';
+      }
+      if (location.protocol === 'file:') {
+        fail('This page was opened as a file, which browsers block for modules.<br>Start it with <code>npm run dev</code> in the <code>sql-roadmap</code> folder and open <code>http://localhost:5173</code>.');
+        return;
+      }
+      window.addEventListener('error', function (e) { fail('Startup failed: ' + (e.message || 'script error') + '<br>Check the browser console (F12). If you stopped the dev server, run <code>npm run dev</code> again.'); });
+      window.addEventListener('unhandledrejection', function (e) { fail('Startup failed: ' + (e.reason && e.reason.message || e.reason)); });
+      setTimeout(function () { fail('Still loading… if this stays, the dev server may have stopped. Run <code>npm run dev</code> and reload.'); }, 12000);
+    })();
+  </script>
+</body>
+</html>

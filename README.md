@@ -16,8 +16,8 @@ Then open http://localhost:5173
 | Address | What it is |
 |---|---|
 | `#/` | **Home:** the whole data engineering roadmap as 16 stages. Zoom in to see the topics and libraries inside each stage, and the checkpoint projects between stages. Zoom in further for "why it matters". |
-| `#/sql` | **SQL & PostgreSQL:** 27 in-depth lessons plus the Postgres Lab |
-| `#/python` | **Python for Data:** 23 in-depth lessons (basics → pandas, DuckDB/Polars, APIs, testing, ETL, concurrency, production) plus the Python Lab |
+| `#/sql` | **SQL & PostgreSQL:** 33 in-depth lessons (now including recursive CTEs, LATERAL, GROUPING SETS/FILTER, MERGE/upserts, gaps-and-islands/sessions and query tuning) plus the Postgres Lab |
+| `#/python` | **Python for Data:** 27 in-depth lessons (basics → pandas, DuckDB/Polars, APIs, testing, ETL, concurrency, production, typed models, pytest for data, retries/logging, packaging/config) plus the Python Lab |
 | `#/stage/<id>` | One page per other stage (modeling, databases, storage, pipelines, orchestration, big data, streaming, warehouses, DevOps, cloud, governance, career, cloud engineer). Each has its subtopics, a guide panel with the stage project, and a Lab tab (Python or Postgres). All 110 topics across these stages have hands-on lessons with runnable examples, auto-checked practice and quizzes. |
 
 Add `?topic=<id>` to jump straight to a topic, for example `#/python?topic=pandas-clean`.

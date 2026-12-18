@@ -549,3 +549,22 @@ details.expected summary { cursor: pointer; color: var(--muted); }
 .sticky.min .sticky-tools { display: none; }
 @media (pointer: coarse), (max-width: 700px) { .st-btn { min-width: 34px; height: 34px; font-size: 15px; } .sticky-tools { gap: 5px; } }
 .sticky.sticky-full .sticky-tools { padding: 6px max(14px, env(safe-area-inset-left)); }
+
+/* Card full screen: text fills the screen; diagrams, tables and the syntax box go to a side panel only when the lesson has them */
+.card.card-full { background: var(--panel); }
+.card.card-full .card-body { padding-left: max(28px, 3vw); padding-right: max(28px, 3vw); font-size: 16.5px; line-height: 1.7; }
+.card.card-full .card-body > .tab { max-width: 1180px; margin: 0 auto; }
+.card-split-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 8px var(--side-width, 38%); }
+.card-split .split-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.card.card-full.card-split .card-body { flex: 1; min-height: 0; padding-left: 32px; padding-right: 32px; }
+.card.card-full.card-split .card-body > .tab { max-width: 860px; }
+.card-split .split-bar { cursor: col-resize; background: var(--line); transition: background .15s; touch-action: none; }
+.card-split .split-bar:hover, .card-split .split-bar:active { background: var(--c, var(--accent)); }
+.card-split .side-pane { overflow: auto; min-width: 0; padding: 0 22px 40px; background: rgba(255,255,255,.02); overscroll-behavior: contain; }
+.card-split .pane-label { position: sticky; top: 0; z-index: 2; margin: 0 -22px 14px; padding: 11px 22px 9px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line); }
+.card-split .side-item { margin: 0 0 22px; }
+.card-split .side-cap { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.card-split .side-scroll { overflow-x: auto; }
+.card-split .side-item img, .card-split .side-item svg { max-width: 100%; height: auto; }
+@media (max-width: 899px) { .card-split-wrap { display: block; } }
+.card-split .side-item > div > h3:first-child { display: none; }

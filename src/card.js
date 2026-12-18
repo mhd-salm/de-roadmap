@@ -137,16 +137,64 @@ export function createCardFactory({ topics, engine, onProgress, progressKey = 'p
     renderDone();
 
     // Full screen: the card sits inside the zoomed canvas, so move it to <body> while it is full, then put it back.
-    let home = null;
+    // In full screen the lesson text is the main column. If the lesson has visual material (tables, diagrams, the
+    // syntax box, the "which runs first" widget) it is lifted into a side panel on the right, and put back on exit.
+    let home = null, split = null, lifted = [];
     const onKey = (e) => { if (!card.isConnected) return document.removeEventListener('keydown', onKey, true); if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); toggleFull(); } };
+    function enterSplit() {
+      if (window.innerWidth < 900) return;   // too narrow for two columns
+      if (!built.learn) built.learn = tabs.find((x) => x[0] === 'learn')[2]();
+      const found = [];
+      const syn = [...built.learn.querySelectorAll('h3')].find((h) => h.textContent.trim() === 'Syntax');
+      if (syn) found.push(['Syntax', syn.parentElement]);
+      built.learn.querySelectorAll('.eo').forEach((n) => found.push(['Interactive', n]));
+      built.learn.querySelectorAll('.md table').forEach((n) => found.push(['Table', n]));
+      built.learn.querySelectorAll('.md img, .md svg').forEach((n) => found.push(['Diagram', n]));
+      if (!found.length) return;             // nothing visual: the text gets the full width
+      const side = el('div', { class: 'side-pane' }, el('div', { class: 'pane-label' }, '🧩 Diagrams & reference'));
+      for (const [label, node] of found) {
+        const ph = document.createComment('lifted');
+        node.replaceWith(ph);
+        lifted.push([ph, node]);
+        side.append(el('div', { class: 'side-item' }, el('div', { class: 'side-cap' }, label), node.tagName === 'TABLE' ? el('div', { class: 'side-scroll' }, node) : node));
+      }
+      const bar = el('div', { class: 'split-bar', title: 'Drag to resize' });
+      split = el('div', { class: 'card-split-wrap' });
+      const main = el('div', { class: 'split-main' });
+      split.append(main, bar, side);
+      split.style.setProperty('--side-width', store.get('cardSide', 38) + '%');
+      bar.addEventListener('pointerdown', (e) => {
+        bar.setPointerCapture(e.pointerId);
+        const move = (ev) => {
+          const r = split.getBoundingClientRect();
+          const pct = Math.min(60, Math.max(22, ((r.right - ev.clientX) / r.width) * 100));
+          split.style.setProperty('--side-width', pct + '%'); store.set('cardSide', Math.round(pct));
+        };
+        const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+        bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up);
+      });
+      card.insertBefore(split, body);
+      main.append(tabBar, body);
+      card.classList.add('card-split');
+    }
+    function leaveSplit() {
+      if (!split) return;
+      card.insertBefore(tabBar, split); card.insertBefore(body, split);
+      for (const [ph, node] of lifted) ph.replaceWith(node);
+      lifted = [];
+      split.remove(); split = null;
+      card.classList.remove('card-split');
+    }
     function toggleFull() {
       if (!home) {
         home = { parent: card.parentNode, next: card.nextSibling };
         document.body.append(card);
         card.classList.add('card-full');
         document.addEventListener('keydown', onKey, true);
+        enterSplit();
       } else {
         document.removeEventListener('keydown', onKey, true);
+        leaveSplit();
         card.classList.remove('card-full');
         if (home.parent?.isConnected) home.parent.insertBefore(card, home.next); else card.remove();
         home = null;
